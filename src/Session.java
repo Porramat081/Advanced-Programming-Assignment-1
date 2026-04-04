@@ -3,8 +3,13 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Session {
+/*
+    Class Session : collect array of enrolled course in current session
+    and method that manipulate that array
+*/
     private List<Course> enrolledCourse = new ArrayList<>();
 
+    // select course from given parameter Course list
     public void selectCourseToEnroll(List<Course> matchingList){
         Scanner scanner = new Scanner(System.in);
 
@@ -15,6 +20,8 @@ public class Session {
             String result = String.format("%d) %s",i+1, matchingList.get(i).getCourseName());
             System.out.println(result);
         }
+
+        // back to main menu
         System.out.println((matchingList.size()+1)+") Go to main menu");
 
         System.out.print("Please select: ");
@@ -38,9 +45,10 @@ public class Session {
                 System.out.println("You have enrolled in the course "+selectedCourse.getCourseName()+"!");
             }
         }
-        //scanner.close();
+
     }
 
+    // course withdraw method
     public void selectCourseToWithdraw(){
         if(this.enrolledCourse.isEmpty()){
             System.out.println("You don’t have any courses enrolled.");
@@ -65,6 +73,7 @@ public class Session {
         }
     }
 
+    // display course in enrolled course array
     public void showEnrolledCourse(){
         if(this.enrolledCourse.isEmpty()){
             System.out.println("You don’t have any courses enrolled.");

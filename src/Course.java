@@ -2,6 +2,9 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class Course {
+/*
+    Class Course : collect detail of course data and method manipulating those details
+*/
     private String courseName;
     private int capacity;
     private String year;
@@ -24,6 +27,7 @@ public class Course {
         return this.courseName;
     }
 
+    // Generating course duration
     public String generateCourseTime(){
         double hoursToAdd = this.durationOfLecture;
 

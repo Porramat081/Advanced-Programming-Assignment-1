@@ -6,24 +6,37 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class Menu {
-
+/*
+    Class Menu : collect array of all available course in csv file
+    and session object for collecting current using session data
+    and method for manipulating courses array
+*/
     private List<Course> courses = new ArrayList<>();
     private Session session = new Session();
 
+    // constractor starting menu that throws Exception when file not found
     public Menu(String pathFile) throws FileNotFoundException {
-        File fileObj = new File(pathFile);
+        // finding absolute file path
+        String exactPath = Main.class.getProtectionDomain().getCodeSource().getLocation().getPath();
+        File fileObj = new File(exactPath , pathFile);
+
+        // reading content in csv file
         Scanner reader = new Scanner(fileObj);
         int count = 1;
         while(reader.hasNextLine()){
             String data = reader.nextLine().trim();
+
+            // skip reading the first row (csv header)
             if(count != 1){
                 String[] parts = data.split(",");
 
                 int capacity = parts[1].equals("n/a") ? -1 : Integer.parseInt(parts[1]);
                 double duration = Double.parseDouble(parts[6]);
 
+                // creating course object by data of each row in csv file
                 Course course = new Course(parts[0] ,capacity , parts[2] , parts[3] , parts[4] , parts[5], duration);
 
+                // adding new course object to courses array
                 courses.add(course);
             }
             count += 1;
@@ -32,8 +45,10 @@ public class Menu {
 
     }
 
+    // start menu method
     public void startMenu(){
         Scanner scanner = new Scanner(System.in);
+        // showing main program menu
         while(true){
             Main.separateDashLine();
             System.out.println("> Select from main menu");
@@ -57,6 +72,7 @@ public class Menu {
         scanner.close();
     }
 
+    // searching course method
     public void searchCourse(){
         Scanner scanner = new Scanner(System.in);
 
