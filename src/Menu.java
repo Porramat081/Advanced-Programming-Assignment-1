@@ -88,7 +88,7 @@ public class Menu {
         }
 
         if(!matchingList.isEmpty()){
-            session.selectCourseToEnroll(matchingList);
+            this.session.selectCourseToEnroll(matchingList);
         }else{
             System.out.println("Searching course not found");
         }

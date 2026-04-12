@@ -31,6 +31,7 @@ public class Session {
             boolean isEnrolled = false;
             Course selectedCourse = matchingList.get(option-1);
 
+            // Checking if user already enrolled this course
             for(Course course:this.enrolledCourse){
                 if(course.getCourseName().equals(selectedCourse.getCourseName())){
                    isEnrolled = true;
@@ -38,9 +39,11 @@ public class Session {
                 }
             }
 
+            // if already enrolled , just show the message
             if(isEnrolled){
                 System.out.println("You've already enrolled this course");
             }else{
+                // if not enrolled yet , call function enrolling course
                 this.enrolledCourse.add(selectedCourse);
                 System.out.println("You have enrolled in the course "+selectedCourse.getCourseName()+"!");
             }

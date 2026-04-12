@@ -31,6 +31,7 @@ public class Course {
     public String generateCourseTime(){
         double hoursToAdd = this.durationOfLecture;
 
+        // Using time formatter to create readable time string
         DateTimeFormatter inputFormatter = DateTimeFormatter.ofPattern("H:mm");
         DateTimeFormatter outFormatter = DateTimeFormatter.ofPattern("HH:mm");
 
@@ -42,6 +43,7 @@ public class Course {
         return String.format("%s %s-%s",this.dayOfLecture.substring(0,3),time.format(outFormatter),newTime.format(outFormatter));
     }
 
+    // Displaying course's detail in terminal
     public void displayCourse(int index){
         String result = String.format("\t%d) %-30s \t %-20s \t %-20s" , index , this.courseName , this.deliveryMode ,this.generateCourseTime());
         System.out.println(result);
