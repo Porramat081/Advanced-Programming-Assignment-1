@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class Session {
@@ -7,10 +6,10 @@ public class Session {
     Class Session : collect array of enrolled course in current session
     and method that manipulate that array
 */
-    private List<Course> enrolledCourse = new ArrayList<>();
+    private ArrayList<Course> enrolledCourse = new ArrayList<>();
 
     // select course from given parameter Course list
-    public void selectCourseToEnroll(List<Course> matchingList){
+    public void selectCourseToEnroll(ArrayList<Course> matchingList){
         Scanner scanner = new Scanner(System.in);
 
         Main.separateDashLine();

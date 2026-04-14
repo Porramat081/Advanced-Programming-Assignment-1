@@ -1,6 +1,6 @@
 // Student ID : S4144787
 // Porramat Thaepngoen
-// Last edited : wk 6
+// Last edited : wk 7
 
 import java.io.FileNotFoundException;
 

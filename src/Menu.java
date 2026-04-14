@@ -1,8 +1,6 @@
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 import java.util.Scanner;
 
 public class Menu {
@@ -11,7 +9,7 @@ public class Menu {
     and session object for collecting current using session data
     and method for manipulating courses array
 */
-    private List<Course> courses = new ArrayList<>();
+    private ArrayList<Course> courses = new ArrayList<>();
     private Session session = new Session();
 
     // constractor starting menu that throws Exception when file not found
@@ -79,7 +77,7 @@ public class Menu {
         System.out.print("Please provide a keyword: ");
         String keyword = scanner.nextLine().toLowerCase().trim();
 
-        List<Course> matchingList = new ArrayList<>();
+        ArrayList<Course> matchingList = new ArrayList<>();
 
         for(Course course:this.courses){
             if(course.getCourseName().toLowerCase().contains(keyword)){
